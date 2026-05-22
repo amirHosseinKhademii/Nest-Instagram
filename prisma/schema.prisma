@@ -1,0 +1,63 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        Int       @id @default(autoincrement())
+  username  String    @unique
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  posts     Post[] // Relationship: A user can have many posts
+  comments  Comment[] // Relationship: A user can make many comments
+  likes     Like[] // Relationship: A user can create many likes
+}
+
+model Post {
+  id        Int       @id @default(autoincrement())
+  url       String
+  caption   String?
+  lat       Float?
+  lng       Float?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  userId    Int
+  user      User      @relation(fields: [userId], references: [id]) // Foreign Key to User
+  comments  Comment[] // Relationship: A post can have many comments
+  likes     Like[] // Relationship: A post can receive many likes
+}
+
+model Comment {
+  id        Int      @id @default(autoincrement())
+  contents  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id]) // Foreign Key to User
+  postId    Int
+  post      Post     @relation(fields: [postId], references: [id]) // Foreign Key to Post
+  likes     Like[] // Relationship: A comment can receive many likes
+}
+
+model Like {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id]) // Foreign Key to User
+  postId    Int? // Optional, as a like might be on a comment
+  post      Post?    @relation(fields: [postId], references: [id])
+  commentId Int? // Optional, as a like might be on a post
+  comment   Comment? @relation(fields: [commentId], references: [id])
+
+  @@unique([userId, postId, commentId]) // Ensures a user can only like a specific item once (Post or Comment)
+}
