@@ -23,9 +23,9 @@ The project uses **pnpm** as its package manager, indicating a modern Node.js se
 ### Running the Application:
 To run the application locally, you typically use commands like:
 ```bash
-pnpm run start:dev
+pnpm run dev
 # or
-npm run start:dev
+npm run dev
 ```
 
 ## 🧠 AI Integration Strategy (Claude)
