@@ -387,7 +387,12 @@ export const ModelName = {
   User: 'User',
   Post: 'Post',
   Comment: 'Comment',
-  Like: 'Like'
+  Like: 'Like',
+  Follower: 'Follower',
+  Hashtag: 'Hashtag',
+  HashtagPost: 'HashtagPost',
+  PhotoTag: 'PhotoTag',
+  CaptionTag: 'CaptionTag'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -403,7 +408,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "post" | "comment" | "like"
+    modelProps: "user" | "post" | "comment" | "like" | "follower" | "hashtag" | "hashtagPost" | "photoTag" | "captionTag"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -703,6 +708,376 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Follower: {
+      payload: Prisma.$FollowerPayload<ExtArgs>
+      fields: Prisma.FollowerFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FollowerFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FollowerPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FollowerFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FollowerPayload>
+        }
+        findFirst: {
+          args: Prisma.FollowerFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FollowerPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FollowerFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FollowerPayload>
+        }
+        findMany: {
+          args: Prisma.FollowerFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FollowerPayload>[]
+        }
+        create: {
+          args: Prisma.FollowerCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FollowerPayload>
+        }
+        createMany: {
+          args: Prisma.FollowerCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.FollowerCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FollowerPayload>[]
+        }
+        delete: {
+          args: Prisma.FollowerDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FollowerPayload>
+        }
+        update: {
+          args: Prisma.FollowerUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FollowerPayload>
+        }
+        deleteMany: {
+          args: Prisma.FollowerDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FollowerUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.FollowerUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FollowerPayload>[]
+        }
+        upsert: {
+          args: Prisma.FollowerUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FollowerPayload>
+        }
+        aggregate: {
+          args: Prisma.FollowerAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFollower>
+        }
+        groupBy: {
+          args: Prisma.FollowerGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FollowerGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FollowerCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FollowerCountAggregateOutputType> | number
+        }
+      }
+    }
+    Hashtag: {
+      payload: Prisma.$HashtagPayload<ExtArgs>
+      fields: Prisma.HashtagFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.HashtagFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HashtagPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.HashtagFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HashtagPayload>
+        }
+        findFirst: {
+          args: Prisma.HashtagFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HashtagPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.HashtagFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HashtagPayload>
+        }
+        findMany: {
+          args: Prisma.HashtagFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HashtagPayload>[]
+        }
+        create: {
+          args: Prisma.HashtagCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HashtagPayload>
+        }
+        createMany: {
+          args: Prisma.HashtagCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.HashtagCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HashtagPayload>[]
+        }
+        delete: {
+          args: Prisma.HashtagDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HashtagPayload>
+        }
+        update: {
+          args: Prisma.HashtagUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HashtagPayload>
+        }
+        deleteMany: {
+          args: Prisma.HashtagDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.HashtagUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.HashtagUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HashtagPayload>[]
+        }
+        upsert: {
+          args: Prisma.HashtagUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HashtagPayload>
+        }
+        aggregate: {
+          args: Prisma.HashtagAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateHashtag>
+        }
+        groupBy: {
+          args: Prisma.HashtagGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HashtagGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.HashtagCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HashtagCountAggregateOutputType> | number
+        }
+      }
+    }
+    HashtagPost: {
+      payload: Prisma.$HashtagPostPayload<ExtArgs>
+      fields: Prisma.HashtagPostFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.HashtagPostFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HashtagPostPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.HashtagPostFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HashtagPostPayload>
+        }
+        findFirst: {
+          args: Prisma.HashtagPostFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HashtagPostPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.HashtagPostFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HashtagPostPayload>
+        }
+        findMany: {
+          args: Prisma.HashtagPostFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HashtagPostPayload>[]
+        }
+        create: {
+          args: Prisma.HashtagPostCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HashtagPostPayload>
+        }
+        createMany: {
+          args: Prisma.HashtagPostCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.HashtagPostCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HashtagPostPayload>[]
+        }
+        delete: {
+          args: Prisma.HashtagPostDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HashtagPostPayload>
+        }
+        update: {
+          args: Prisma.HashtagPostUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HashtagPostPayload>
+        }
+        deleteMany: {
+          args: Prisma.HashtagPostDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.HashtagPostUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.HashtagPostUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HashtagPostPayload>[]
+        }
+        upsert: {
+          args: Prisma.HashtagPostUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HashtagPostPayload>
+        }
+        aggregate: {
+          args: Prisma.HashtagPostAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateHashtagPost>
+        }
+        groupBy: {
+          args: Prisma.HashtagPostGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HashtagPostGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.HashtagPostCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HashtagPostCountAggregateOutputType> | number
+        }
+      }
+    }
+    PhotoTag: {
+      payload: Prisma.$PhotoTagPayload<ExtArgs>
+      fields: Prisma.PhotoTagFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PhotoTagFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhotoTagPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PhotoTagFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhotoTagPayload>
+        }
+        findFirst: {
+          args: Prisma.PhotoTagFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhotoTagPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PhotoTagFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhotoTagPayload>
+        }
+        findMany: {
+          args: Prisma.PhotoTagFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhotoTagPayload>[]
+        }
+        create: {
+          args: Prisma.PhotoTagCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhotoTagPayload>
+        }
+        createMany: {
+          args: Prisma.PhotoTagCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PhotoTagCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhotoTagPayload>[]
+        }
+        delete: {
+          args: Prisma.PhotoTagDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhotoTagPayload>
+        }
+        update: {
+          args: Prisma.PhotoTagUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhotoTagPayload>
+        }
+        deleteMany: {
+          args: Prisma.PhotoTagDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PhotoTagUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PhotoTagUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhotoTagPayload>[]
+        }
+        upsert: {
+          args: Prisma.PhotoTagUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PhotoTagPayload>
+        }
+        aggregate: {
+          args: Prisma.PhotoTagAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePhotoTag>
+        }
+        groupBy: {
+          args: Prisma.PhotoTagGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PhotoTagGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PhotoTagCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PhotoTagCountAggregateOutputType> | number
+        }
+      }
+    }
+    CaptionTag: {
+      payload: Prisma.$CaptionTagPayload<ExtArgs>
+      fields: Prisma.CaptionTagFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CaptionTagFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CaptionTagPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CaptionTagFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CaptionTagPayload>
+        }
+        findFirst: {
+          args: Prisma.CaptionTagFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CaptionTagPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CaptionTagFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CaptionTagPayload>
+        }
+        findMany: {
+          args: Prisma.CaptionTagFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CaptionTagPayload>[]
+        }
+        create: {
+          args: Prisma.CaptionTagCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CaptionTagPayload>
+        }
+        createMany: {
+          args: Prisma.CaptionTagCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CaptionTagCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CaptionTagPayload>[]
+        }
+        delete: {
+          args: Prisma.CaptionTagDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CaptionTagPayload>
+        }
+        update: {
+          args: Prisma.CaptionTagUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CaptionTagPayload>
+        }
+        deleteMany: {
+          args: Prisma.CaptionTagDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CaptionTagUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CaptionTagUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CaptionTagPayload>[]
+        }
+        upsert: {
+          args: Prisma.CaptionTagUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CaptionTagPayload>
+        }
+        aggregate: {
+          args: Prisma.CaptionTagAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCaptionTag>
+        }
+        groupBy: {
+          args: Prisma.CaptionTagGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CaptionTagGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CaptionTagCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CaptionTagCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -745,7 +1120,12 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 export const UserScalarFieldEnum = {
   id: 'id',
   username: 'username',
+  bio: 'bio',
+  avatar: 'avatar',
+  phone: 'phone',
+  email: 'email',
   password: 'password',
+  status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -788,6 +1168,57 @@ export const LikeScalarFieldEnum = {
 } as const
 
 export type LikeScalarFieldEnum = (typeof LikeScalarFieldEnum)[keyof typeof LikeScalarFieldEnum]
+
+
+export const FollowerScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  leaderId: 'leaderId',
+  followerId: 'followerId'
+} as const
+
+export type FollowerScalarFieldEnum = (typeof FollowerScalarFieldEnum)[keyof typeof FollowerScalarFieldEnum]
+
+
+export const HashtagScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  title: 'title'
+} as const
+
+export type HashtagScalarFieldEnum = (typeof HashtagScalarFieldEnum)[keyof typeof HashtagScalarFieldEnum]
+
+
+export const HashtagPostScalarFieldEnum = {
+  id: 'id',
+  hashtagId: 'hashtagId',
+  postId: 'postId'
+} as const
+
+export type HashtagPostScalarFieldEnum = (typeof HashtagPostScalarFieldEnum)[keyof typeof HashtagPostScalarFieldEnum]
+
+
+export const PhotoTagScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  userId: 'userId',
+  postId: 'postId',
+  x: 'x',
+  y: 'y'
+} as const
+
+export type PhotoTagScalarFieldEnum = (typeof PhotoTagScalarFieldEnum)[keyof typeof PhotoTagScalarFieldEnum]
+
+
+export const CaptionTagScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  userId: 'userId',
+  postId: 'postId'
+} as const
+
+export type CaptionTagScalarFieldEnum = (typeof CaptionTagScalarFieldEnum)[keyof typeof CaptionTagScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -989,6 +1420,11 @@ export type GlobalOmitConfig = {
   post?: Prisma.PostOmit
   comment?: Prisma.CommentOmit
   like?: Prisma.LikeOmit
+  follower?: Prisma.FollowerOmit
+  hashtag?: Prisma.HashtagOmit
+  hashtagPost?: Prisma.HashtagPostOmit
+  photoTag?: Prisma.PhotoTagOmit
+  captionTag?: Prisma.CaptionTagOmit
 }
 
 /* Types for Logging */

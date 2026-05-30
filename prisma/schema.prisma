@@ -16,18 +16,28 @@ datasource db {
 model User {
   id        Int       @id @default(autoincrement())
   username  String    @unique
-  password  String
+  bio       String?
+  avatar    String?
+  phone     String?   @db.VarChar(25)
+  email     String?   @db.VarChar(40)
+  password  String    @db.VarChar(50)
+  status    String?   @db.VarChar(15)
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
-  posts     Post[] // Relationship: A user can have many posts
+  posts     Post[]    // Relationship: A user can have many posts
   comments  Comment[] // Relationship: A user can make many comments
-  likes     Like[] // Relationship: A user can create many likes
+  likes     Like[]    // Relationship: A user can create many likes
+  // Reverse relations
+  following  Follower[] @relation("FollowerLeader") // Users this user is following
+  followers  Follower[] @relation("FollowerFollower") // Users who are following this user
+  photoTags  PhotoTag[] // Photo tags created by this user
+  captionTags CaptionTag[] // Caption tags created by this user
 }
 
 model Post {
   id        Int       @id @default(autoincrement())
-  url       String
-  caption   String?
+  url       String    @db.VarChar(200)
+  caption   String?   @db.VarChar(240)
   lat       Float?
   lng       Float?
   createdAt DateTime  @default(now())
@@ -35,19 +45,23 @@ model Post {
   userId    Int
   user      User      @relation(fields: [userId], references: [id]) // Foreign Key to User
   comments  Comment[] // Relationship: A post can have many comments
-  likes     Like[] // Relationship: A post can receive many likes
+  likes     Like[]    // Relationship: A post can receive many likes
+  // Reverse relations
+  hashtagPosts HashtagPost[] // Hashtags associated with this post
+  photoTags   PhotoTag[] // Photo tags on this post
+  captionTags CaptionTag[] // Caption tags on this post
 }
 
 model Comment {
   id        Int      @id @default(autoincrement())
-  contents  String
+  contents  String   @db.VarChar(240)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   userId    Int
   user      User     @relation(fields: [userId], references: [id]) // Foreign Key to User
   postId    Int
   post      Post     @relation(fields: [postId], references: [id]) // Foreign Key to Post
-  likes     Like[] // Relationship: A comment can receive many likes
+  likes     Like[]   // Relationship: A comment can receive many likes
 }
 
 model Like {
@@ -55,10 +69,63 @@ model Like {
   createdAt DateTime @default(now())
   userId    Int
   user      User     @relation(fields: [userId], references: [id]) // Foreign Key to User
-  postId    Int? // Optional, as a like might be on a comment
+  postId    Int?     // Optional, as a like might be on a comment
   post      Post?    @relation(fields: [postId], references: [id])
-  commentId Int? // Optional, as a like might be on a post
+  commentId Int?     // Optional, as a like might be on a post
   comment   Comment? @relation(fields: [commentId], references: [id])
 
   @@unique([userId, postId, commentId]) // Ensures a user can only like a specific item once (Post or Comment)
+}
+
+model Follower {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  leaderId  Int      // The user being followed
+  followerId Int    // The user who is following
+  leader    User     @relation("FollowerLeader", fields: [leaderId], references: [id])
+  follower  User     @relation("FollowerFollower", fields: [followerId], references: [id])
+
+  @@unique([leaderId, followerId]) // Prevent duplicate follow relationships
+}
+
+model Hashtag {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  title     String   @unique @db.VarChar(20)
+  posts     HashtagPost[] // Posts that use this hashtag
+}
+
+model HashtagPost {
+  id        Int      @id @default(autoincrement())
+  hashtagId Int
+  postId    Int
+  hashtag   Hashtag  @relation(fields: [hashtagId], references: [id])
+  post      Post     @relation(fields: [postId], references: [id])
+
+  @@unique([hashtagId, postId]) // Prevent duplicate hashtag-post relationships
+}
+
+model PhotoTag {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  userId    Int
+  postId    Int
+  user      User     @relation(fields: [userId], references: [id]) // Foreign Key to User
+  post      Post     @relation(fields: [postId], references: [id]) // Foreign Key to Post
+  x         Int
+  y         Int
+
+  @@unique([userId, postId]) // Prevent duplicate photo tags for same user-post
+}
+
+model CaptionTag {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  userId    Int
+  postId    Int
+  user      User     @relation(fields: [userId], references: [id]) // Foreign Key to User
+  post      Post     @relation(fields: [postId], references: [id]) // Foreign Key to Post
+
+  @@unique([userId, postId]) // Prevent duplicate caption tags for same user-post
 }

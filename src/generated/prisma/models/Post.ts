@@ -255,6 +255,9 @@ export type PostWhereInput = {
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   comments?: Prisma.CommentListRelationFilter
   likes?: Prisma.LikeListRelationFilter
+  hashtagPosts?: Prisma.HashtagPostListRelationFilter
+  photoTags?: Prisma.PhotoTagListRelationFilter
+  captionTags?: Prisma.CaptionTagListRelationFilter
 }
 
 export type PostOrderByWithRelationInput = {
@@ -269,6 +272,9 @@ export type PostOrderByWithRelationInput = {
   user?: Prisma.UserOrderByWithRelationInput
   comments?: Prisma.CommentOrderByRelationAggregateInput
   likes?: Prisma.LikeOrderByRelationAggregateInput
+  hashtagPosts?: Prisma.HashtagPostOrderByRelationAggregateInput
+  photoTags?: Prisma.PhotoTagOrderByRelationAggregateInput
+  captionTags?: Prisma.CaptionTagOrderByRelationAggregateInput
 }
 
 export type PostWhereUniqueInput = Prisma.AtLeast<{
@@ -286,6 +292,9 @@ export type PostWhereUniqueInput = Prisma.AtLeast<{
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   comments?: Prisma.CommentListRelationFilter
   likes?: Prisma.LikeListRelationFilter
+  hashtagPosts?: Prisma.HashtagPostListRelationFilter
+  photoTags?: Prisma.PhotoTagListRelationFilter
+  captionTags?: Prisma.CaptionTagListRelationFilter
 }, "id">
 
 export type PostOrderByWithAggregationInput = {
@@ -328,6 +337,9 @@ export type PostCreateInput = {
   user: Prisma.UserCreateNestedOneWithoutPostsInput
   comments?: Prisma.CommentCreateNestedManyWithoutPostInput
   likes?: Prisma.LikeCreateNestedManyWithoutPostInput
+  hashtagPosts?: Prisma.HashtagPostCreateNestedManyWithoutPostInput
+  photoTags?: Prisma.PhotoTagCreateNestedManyWithoutPostInput
+  captionTags?: Prisma.CaptionTagCreateNestedManyWithoutPostInput
 }
 
 export type PostUncheckedCreateInput = {
@@ -341,6 +353,9 @@ export type PostUncheckedCreateInput = {
   userId: number
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutPostInput
   likes?: Prisma.LikeUncheckedCreateNestedManyWithoutPostInput
+  hashtagPosts?: Prisma.HashtagPostUncheckedCreateNestedManyWithoutPostInput
+  photoTags?: Prisma.PhotoTagUncheckedCreateNestedManyWithoutPostInput
+  captionTags?: Prisma.CaptionTagUncheckedCreateNestedManyWithoutPostInput
 }
 
 export type PostUpdateInput = {
@@ -353,6 +368,9 @@ export type PostUpdateInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutPostsNestedInput
   comments?: Prisma.CommentUpdateManyWithoutPostNestedInput
   likes?: Prisma.LikeUpdateManyWithoutPostNestedInput
+  hashtagPosts?: Prisma.HashtagPostUpdateManyWithoutPostNestedInput
+  photoTags?: Prisma.PhotoTagUpdateManyWithoutPostNestedInput
+  captionTags?: Prisma.CaptionTagUpdateManyWithoutPostNestedInput
 }
 
 export type PostUncheckedUpdateInput = {
@@ -366,6 +384,9 @@ export type PostUncheckedUpdateInput = {
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   comments?: Prisma.CommentUncheckedUpdateManyWithoutPostNestedInput
   likes?: Prisma.LikeUncheckedUpdateManyWithoutPostNestedInput
+  hashtagPosts?: Prisma.HashtagPostUncheckedUpdateManyWithoutPostNestedInput
+  photoTags?: Prisma.PhotoTagUncheckedUpdateManyWithoutPostNestedInput
+  captionTags?: Prisma.CaptionTagUncheckedUpdateManyWithoutPostNestedInput
 }
 
 export type PostCreateManyInput = {
@@ -508,10 +529,6 @@ export type PostUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.PostScalarWhereInput | Prisma.PostScalarWhereInput[]
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
 export type NullableFloatFieldUpdateOperationsInput = {
   set?: number | null
   increment?: number
@@ -550,6 +567,48 @@ export type PostUpdateOneWithoutLikesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PostUpdateToOneWithWhereWithoutLikesInput, Prisma.PostUpdateWithoutLikesInput>, Prisma.PostUncheckedUpdateWithoutLikesInput>
 }
 
+export type PostCreateNestedOneWithoutHashtagPostsInput = {
+  create?: Prisma.XOR<Prisma.PostCreateWithoutHashtagPostsInput, Prisma.PostUncheckedCreateWithoutHashtagPostsInput>
+  connectOrCreate?: Prisma.PostCreateOrConnectWithoutHashtagPostsInput
+  connect?: Prisma.PostWhereUniqueInput
+}
+
+export type PostUpdateOneRequiredWithoutHashtagPostsNestedInput = {
+  create?: Prisma.XOR<Prisma.PostCreateWithoutHashtagPostsInput, Prisma.PostUncheckedCreateWithoutHashtagPostsInput>
+  connectOrCreate?: Prisma.PostCreateOrConnectWithoutHashtagPostsInput
+  upsert?: Prisma.PostUpsertWithoutHashtagPostsInput
+  connect?: Prisma.PostWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PostUpdateToOneWithWhereWithoutHashtagPostsInput, Prisma.PostUpdateWithoutHashtagPostsInput>, Prisma.PostUncheckedUpdateWithoutHashtagPostsInput>
+}
+
+export type PostCreateNestedOneWithoutPhotoTagsInput = {
+  create?: Prisma.XOR<Prisma.PostCreateWithoutPhotoTagsInput, Prisma.PostUncheckedCreateWithoutPhotoTagsInput>
+  connectOrCreate?: Prisma.PostCreateOrConnectWithoutPhotoTagsInput
+  connect?: Prisma.PostWhereUniqueInput
+}
+
+export type PostUpdateOneRequiredWithoutPhotoTagsNestedInput = {
+  create?: Prisma.XOR<Prisma.PostCreateWithoutPhotoTagsInput, Prisma.PostUncheckedCreateWithoutPhotoTagsInput>
+  connectOrCreate?: Prisma.PostCreateOrConnectWithoutPhotoTagsInput
+  upsert?: Prisma.PostUpsertWithoutPhotoTagsInput
+  connect?: Prisma.PostWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PostUpdateToOneWithWhereWithoutPhotoTagsInput, Prisma.PostUpdateWithoutPhotoTagsInput>, Prisma.PostUncheckedUpdateWithoutPhotoTagsInput>
+}
+
+export type PostCreateNestedOneWithoutCaptionTagsInput = {
+  create?: Prisma.XOR<Prisma.PostCreateWithoutCaptionTagsInput, Prisma.PostUncheckedCreateWithoutCaptionTagsInput>
+  connectOrCreate?: Prisma.PostCreateOrConnectWithoutCaptionTagsInput
+  connect?: Prisma.PostWhereUniqueInput
+}
+
+export type PostUpdateOneRequiredWithoutCaptionTagsNestedInput = {
+  create?: Prisma.XOR<Prisma.PostCreateWithoutCaptionTagsInput, Prisma.PostUncheckedCreateWithoutCaptionTagsInput>
+  connectOrCreate?: Prisma.PostCreateOrConnectWithoutCaptionTagsInput
+  upsert?: Prisma.PostUpsertWithoutCaptionTagsInput
+  connect?: Prisma.PostWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PostUpdateToOneWithWhereWithoutCaptionTagsInput, Prisma.PostUpdateWithoutCaptionTagsInput>, Prisma.PostUncheckedUpdateWithoutCaptionTagsInput>
+}
+
 export type PostCreateWithoutUserInput = {
   url: string
   caption?: string | null
@@ -559,6 +618,9 @@ export type PostCreateWithoutUserInput = {
   updatedAt?: Date | string
   comments?: Prisma.CommentCreateNestedManyWithoutPostInput
   likes?: Prisma.LikeCreateNestedManyWithoutPostInput
+  hashtagPosts?: Prisma.HashtagPostCreateNestedManyWithoutPostInput
+  photoTags?: Prisma.PhotoTagCreateNestedManyWithoutPostInput
+  captionTags?: Prisma.CaptionTagCreateNestedManyWithoutPostInput
 }
 
 export type PostUncheckedCreateWithoutUserInput = {
@@ -571,6 +633,9 @@ export type PostUncheckedCreateWithoutUserInput = {
   updatedAt?: Date | string
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutPostInput
   likes?: Prisma.LikeUncheckedCreateNestedManyWithoutPostInput
+  hashtagPosts?: Prisma.HashtagPostUncheckedCreateNestedManyWithoutPostInput
+  photoTags?: Prisma.PhotoTagUncheckedCreateNestedManyWithoutPostInput
+  captionTags?: Prisma.CaptionTagUncheckedCreateNestedManyWithoutPostInput
 }
 
 export type PostCreateOrConnectWithoutUserInput = {
@@ -622,6 +687,9 @@ export type PostCreateWithoutCommentsInput = {
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutPostsInput
   likes?: Prisma.LikeCreateNestedManyWithoutPostInput
+  hashtagPosts?: Prisma.HashtagPostCreateNestedManyWithoutPostInput
+  photoTags?: Prisma.PhotoTagCreateNestedManyWithoutPostInput
+  captionTags?: Prisma.CaptionTagCreateNestedManyWithoutPostInput
 }
 
 export type PostUncheckedCreateWithoutCommentsInput = {
@@ -634,6 +702,9 @@ export type PostUncheckedCreateWithoutCommentsInput = {
   updatedAt?: Date | string
   userId: number
   likes?: Prisma.LikeUncheckedCreateNestedManyWithoutPostInput
+  hashtagPosts?: Prisma.HashtagPostUncheckedCreateNestedManyWithoutPostInput
+  photoTags?: Prisma.PhotoTagUncheckedCreateNestedManyWithoutPostInput
+  captionTags?: Prisma.CaptionTagUncheckedCreateNestedManyWithoutPostInput
 }
 
 export type PostCreateOrConnectWithoutCommentsInput = {
@@ -661,6 +732,9 @@ export type PostUpdateWithoutCommentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutPostsNestedInput
   likes?: Prisma.LikeUpdateManyWithoutPostNestedInput
+  hashtagPosts?: Prisma.HashtagPostUpdateManyWithoutPostNestedInput
+  photoTags?: Prisma.PhotoTagUpdateManyWithoutPostNestedInput
+  captionTags?: Prisma.CaptionTagUpdateManyWithoutPostNestedInput
 }
 
 export type PostUncheckedUpdateWithoutCommentsInput = {
@@ -673,6 +747,9 @@ export type PostUncheckedUpdateWithoutCommentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   likes?: Prisma.LikeUncheckedUpdateManyWithoutPostNestedInput
+  hashtagPosts?: Prisma.HashtagPostUncheckedUpdateManyWithoutPostNestedInput
+  photoTags?: Prisma.PhotoTagUncheckedUpdateManyWithoutPostNestedInput
+  captionTags?: Prisma.CaptionTagUncheckedUpdateManyWithoutPostNestedInput
 }
 
 export type PostCreateWithoutLikesInput = {
@@ -684,6 +761,9 @@ export type PostCreateWithoutLikesInput = {
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutPostsInput
   comments?: Prisma.CommentCreateNestedManyWithoutPostInput
+  hashtagPosts?: Prisma.HashtagPostCreateNestedManyWithoutPostInput
+  photoTags?: Prisma.PhotoTagCreateNestedManyWithoutPostInput
+  captionTags?: Prisma.CaptionTagCreateNestedManyWithoutPostInput
 }
 
 export type PostUncheckedCreateWithoutLikesInput = {
@@ -696,6 +776,9 @@ export type PostUncheckedCreateWithoutLikesInput = {
   updatedAt?: Date | string
   userId: number
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutPostInput
+  hashtagPosts?: Prisma.HashtagPostUncheckedCreateNestedManyWithoutPostInput
+  photoTags?: Prisma.PhotoTagUncheckedCreateNestedManyWithoutPostInput
+  captionTags?: Prisma.CaptionTagUncheckedCreateNestedManyWithoutPostInput
 }
 
 export type PostCreateOrConnectWithoutLikesInput = {
@@ -723,6 +806,9 @@ export type PostUpdateWithoutLikesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutPostsNestedInput
   comments?: Prisma.CommentUpdateManyWithoutPostNestedInput
+  hashtagPosts?: Prisma.HashtagPostUpdateManyWithoutPostNestedInput
+  photoTags?: Prisma.PhotoTagUpdateManyWithoutPostNestedInput
+  captionTags?: Prisma.CaptionTagUpdateManyWithoutPostNestedInput
 }
 
 export type PostUncheckedUpdateWithoutLikesInput = {
@@ -735,6 +821,231 @@ export type PostUncheckedUpdateWithoutLikesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   comments?: Prisma.CommentUncheckedUpdateManyWithoutPostNestedInput
+  hashtagPosts?: Prisma.HashtagPostUncheckedUpdateManyWithoutPostNestedInput
+  photoTags?: Prisma.PhotoTagUncheckedUpdateManyWithoutPostNestedInput
+  captionTags?: Prisma.CaptionTagUncheckedUpdateManyWithoutPostNestedInput
+}
+
+export type PostCreateWithoutHashtagPostsInput = {
+  url: string
+  caption?: string | null
+  lat?: number | null
+  lng?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutPostsInput
+  comments?: Prisma.CommentCreateNestedManyWithoutPostInput
+  likes?: Prisma.LikeCreateNestedManyWithoutPostInput
+  photoTags?: Prisma.PhotoTagCreateNestedManyWithoutPostInput
+  captionTags?: Prisma.CaptionTagCreateNestedManyWithoutPostInput
+}
+
+export type PostUncheckedCreateWithoutHashtagPostsInput = {
+  id?: number
+  url: string
+  caption?: string | null
+  lat?: number | null
+  lng?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  userId: number
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutPostInput
+  likes?: Prisma.LikeUncheckedCreateNestedManyWithoutPostInput
+  photoTags?: Prisma.PhotoTagUncheckedCreateNestedManyWithoutPostInput
+  captionTags?: Prisma.CaptionTagUncheckedCreateNestedManyWithoutPostInput
+}
+
+export type PostCreateOrConnectWithoutHashtagPostsInput = {
+  where: Prisma.PostWhereUniqueInput
+  create: Prisma.XOR<Prisma.PostCreateWithoutHashtagPostsInput, Prisma.PostUncheckedCreateWithoutHashtagPostsInput>
+}
+
+export type PostUpsertWithoutHashtagPostsInput = {
+  update: Prisma.XOR<Prisma.PostUpdateWithoutHashtagPostsInput, Prisma.PostUncheckedUpdateWithoutHashtagPostsInput>
+  create: Prisma.XOR<Prisma.PostCreateWithoutHashtagPostsInput, Prisma.PostUncheckedCreateWithoutHashtagPostsInput>
+  where?: Prisma.PostWhereInput
+}
+
+export type PostUpdateToOneWithWhereWithoutHashtagPostsInput = {
+  where?: Prisma.PostWhereInput
+  data: Prisma.XOR<Prisma.PostUpdateWithoutHashtagPostsInput, Prisma.PostUncheckedUpdateWithoutHashtagPostsInput>
+}
+
+export type PostUpdateWithoutHashtagPostsInput = {
+  url?: Prisma.StringFieldUpdateOperationsInput | string
+  caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  lng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutPostsNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutPostNestedInput
+  likes?: Prisma.LikeUpdateManyWithoutPostNestedInput
+  photoTags?: Prisma.PhotoTagUpdateManyWithoutPostNestedInput
+  captionTags?: Prisma.CaptionTagUpdateManyWithoutPostNestedInput
+}
+
+export type PostUncheckedUpdateWithoutHashtagPostsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  url?: Prisma.StringFieldUpdateOperationsInput | string
+  caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  lng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutPostNestedInput
+  likes?: Prisma.LikeUncheckedUpdateManyWithoutPostNestedInput
+  photoTags?: Prisma.PhotoTagUncheckedUpdateManyWithoutPostNestedInput
+  captionTags?: Prisma.CaptionTagUncheckedUpdateManyWithoutPostNestedInput
+}
+
+export type PostCreateWithoutPhotoTagsInput = {
+  url: string
+  caption?: string | null
+  lat?: number | null
+  lng?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutPostsInput
+  comments?: Prisma.CommentCreateNestedManyWithoutPostInput
+  likes?: Prisma.LikeCreateNestedManyWithoutPostInput
+  hashtagPosts?: Prisma.HashtagPostCreateNestedManyWithoutPostInput
+  captionTags?: Prisma.CaptionTagCreateNestedManyWithoutPostInput
+}
+
+export type PostUncheckedCreateWithoutPhotoTagsInput = {
+  id?: number
+  url: string
+  caption?: string | null
+  lat?: number | null
+  lng?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  userId: number
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutPostInput
+  likes?: Prisma.LikeUncheckedCreateNestedManyWithoutPostInput
+  hashtagPosts?: Prisma.HashtagPostUncheckedCreateNestedManyWithoutPostInput
+  captionTags?: Prisma.CaptionTagUncheckedCreateNestedManyWithoutPostInput
+}
+
+export type PostCreateOrConnectWithoutPhotoTagsInput = {
+  where: Prisma.PostWhereUniqueInput
+  create: Prisma.XOR<Prisma.PostCreateWithoutPhotoTagsInput, Prisma.PostUncheckedCreateWithoutPhotoTagsInput>
+}
+
+export type PostUpsertWithoutPhotoTagsInput = {
+  update: Prisma.XOR<Prisma.PostUpdateWithoutPhotoTagsInput, Prisma.PostUncheckedUpdateWithoutPhotoTagsInput>
+  create: Prisma.XOR<Prisma.PostCreateWithoutPhotoTagsInput, Prisma.PostUncheckedCreateWithoutPhotoTagsInput>
+  where?: Prisma.PostWhereInput
+}
+
+export type PostUpdateToOneWithWhereWithoutPhotoTagsInput = {
+  where?: Prisma.PostWhereInput
+  data: Prisma.XOR<Prisma.PostUpdateWithoutPhotoTagsInput, Prisma.PostUncheckedUpdateWithoutPhotoTagsInput>
+}
+
+export type PostUpdateWithoutPhotoTagsInput = {
+  url?: Prisma.StringFieldUpdateOperationsInput | string
+  caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  lng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutPostsNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutPostNestedInput
+  likes?: Prisma.LikeUpdateManyWithoutPostNestedInput
+  hashtagPosts?: Prisma.HashtagPostUpdateManyWithoutPostNestedInput
+  captionTags?: Prisma.CaptionTagUpdateManyWithoutPostNestedInput
+}
+
+export type PostUncheckedUpdateWithoutPhotoTagsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  url?: Prisma.StringFieldUpdateOperationsInput | string
+  caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  lng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutPostNestedInput
+  likes?: Prisma.LikeUncheckedUpdateManyWithoutPostNestedInput
+  hashtagPosts?: Prisma.HashtagPostUncheckedUpdateManyWithoutPostNestedInput
+  captionTags?: Prisma.CaptionTagUncheckedUpdateManyWithoutPostNestedInput
+}
+
+export type PostCreateWithoutCaptionTagsInput = {
+  url: string
+  caption?: string | null
+  lat?: number | null
+  lng?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutPostsInput
+  comments?: Prisma.CommentCreateNestedManyWithoutPostInput
+  likes?: Prisma.LikeCreateNestedManyWithoutPostInput
+  hashtagPosts?: Prisma.HashtagPostCreateNestedManyWithoutPostInput
+  photoTags?: Prisma.PhotoTagCreateNestedManyWithoutPostInput
+}
+
+export type PostUncheckedCreateWithoutCaptionTagsInput = {
+  id?: number
+  url: string
+  caption?: string | null
+  lat?: number | null
+  lng?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  userId: number
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutPostInput
+  likes?: Prisma.LikeUncheckedCreateNestedManyWithoutPostInput
+  hashtagPosts?: Prisma.HashtagPostUncheckedCreateNestedManyWithoutPostInput
+  photoTags?: Prisma.PhotoTagUncheckedCreateNestedManyWithoutPostInput
+}
+
+export type PostCreateOrConnectWithoutCaptionTagsInput = {
+  where: Prisma.PostWhereUniqueInput
+  create: Prisma.XOR<Prisma.PostCreateWithoutCaptionTagsInput, Prisma.PostUncheckedCreateWithoutCaptionTagsInput>
+}
+
+export type PostUpsertWithoutCaptionTagsInput = {
+  update: Prisma.XOR<Prisma.PostUpdateWithoutCaptionTagsInput, Prisma.PostUncheckedUpdateWithoutCaptionTagsInput>
+  create: Prisma.XOR<Prisma.PostCreateWithoutCaptionTagsInput, Prisma.PostUncheckedCreateWithoutCaptionTagsInput>
+  where?: Prisma.PostWhereInput
+}
+
+export type PostUpdateToOneWithWhereWithoutCaptionTagsInput = {
+  where?: Prisma.PostWhereInput
+  data: Prisma.XOR<Prisma.PostUpdateWithoutCaptionTagsInput, Prisma.PostUncheckedUpdateWithoutCaptionTagsInput>
+}
+
+export type PostUpdateWithoutCaptionTagsInput = {
+  url?: Prisma.StringFieldUpdateOperationsInput | string
+  caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  lng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutPostsNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutPostNestedInput
+  likes?: Prisma.LikeUpdateManyWithoutPostNestedInput
+  hashtagPosts?: Prisma.HashtagPostUpdateManyWithoutPostNestedInput
+  photoTags?: Prisma.PhotoTagUpdateManyWithoutPostNestedInput
+}
+
+export type PostUncheckedUpdateWithoutCaptionTagsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  url?: Prisma.StringFieldUpdateOperationsInput | string
+  caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lat?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  lng?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutPostNestedInput
+  likes?: Prisma.LikeUncheckedUpdateManyWithoutPostNestedInput
+  hashtagPosts?: Prisma.HashtagPostUncheckedUpdateManyWithoutPostNestedInput
+  photoTags?: Prisma.PhotoTagUncheckedUpdateManyWithoutPostNestedInput
 }
 
 export type PostCreateManyUserInput = {
@@ -756,6 +1067,9 @@ export type PostUpdateWithoutUserInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   comments?: Prisma.CommentUpdateManyWithoutPostNestedInput
   likes?: Prisma.LikeUpdateManyWithoutPostNestedInput
+  hashtagPosts?: Prisma.HashtagPostUpdateManyWithoutPostNestedInput
+  photoTags?: Prisma.PhotoTagUpdateManyWithoutPostNestedInput
+  captionTags?: Prisma.CaptionTagUpdateManyWithoutPostNestedInput
 }
 
 export type PostUncheckedUpdateWithoutUserInput = {
@@ -768,6 +1082,9 @@ export type PostUncheckedUpdateWithoutUserInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   comments?: Prisma.CommentUncheckedUpdateManyWithoutPostNestedInput
   likes?: Prisma.LikeUncheckedUpdateManyWithoutPostNestedInput
+  hashtagPosts?: Prisma.HashtagPostUncheckedUpdateManyWithoutPostNestedInput
+  photoTags?: Prisma.PhotoTagUncheckedUpdateManyWithoutPostNestedInput
+  captionTags?: Prisma.CaptionTagUncheckedUpdateManyWithoutPostNestedInput
 }
 
 export type PostUncheckedUpdateManyWithoutUserInput = {
@@ -788,11 +1105,17 @@ export type PostUncheckedUpdateManyWithoutUserInput = {
 export type PostCountOutputType = {
   comments: number
   likes: number
+  hashtagPosts: number
+  photoTags: number
+  captionTags: number
 }
 
 export type PostCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   comments?: boolean | PostCountOutputTypeCountCommentsArgs
   likes?: boolean | PostCountOutputTypeCountLikesArgs
+  hashtagPosts?: boolean | PostCountOutputTypeCountHashtagPostsArgs
+  photoTags?: boolean | PostCountOutputTypeCountPhotoTagsArgs
+  captionTags?: boolean | PostCountOutputTypeCountCaptionTagsArgs
 }
 
 /**
@@ -819,6 +1142,27 @@ export type PostCountOutputTypeCountLikesArgs<ExtArgs extends runtime.Types.Exte
   where?: Prisma.LikeWhereInput
 }
 
+/**
+ * PostCountOutputType without action
+ */
+export type PostCountOutputTypeCountHashtagPostsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.HashtagPostWhereInput
+}
+
+/**
+ * PostCountOutputType without action
+ */
+export type PostCountOutputTypeCountPhotoTagsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PhotoTagWhereInput
+}
+
+/**
+ * PostCountOutputType without action
+ */
+export type PostCountOutputTypeCountCaptionTagsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CaptionTagWhereInput
+}
+
 
 export type PostSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -832,6 +1176,9 @@ export type PostSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   comments?: boolean | Prisma.Post$commentsArgs<ExtArgs>
   likes?: boolean | Prisma.Post$likesArgs<ExtArgs>
+  hashtagPosts?: boolean | Prisma.Post$hashtagPostsArgs<ExtArgs>
+  photoTags?: boolean | Prisma.Post$photoTagsArgs<ExtArgs>
+  captionTags?: boolean | Prisma.Post$captionTagsArgs<ExtArgs>
   _count?: boolean | Prisma.PostCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["post"]>
 
@@ -875,6 +1222,9 @@ export type PostInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   comments?: boolean | Prisma.Post$commentsArgs<ExtArgs>
   likes?: boolean | Prisma.Post$likesArgs<ExtArgs>
+  hashtagPosts?: boolean | Prisma.Post$hashtagPostsArgs<ExtArgs>
+  photoTags?: boolean | Prisma.Post$photoTagsArgs<ExtArgs>
+  captionTags?: boolean | Prisma.Post$captionTagsArgs<ExtArgs>
   _count?: boolean | Prisma.PostCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PostIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -890,6 +1240,9 @@ export type $PostPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     user: Prisma.$UserPayload<ExtArgs>
     comments: Prisma.$CommentPayload<ExtArgs>[]
     likes: Prisma.$LikePayload<ExtArgs>[]
+    hashtagPosts: Prisma.$HashtagPostPayload<ExtArgs>[]
+    photoTags: Prisma.$PhotoTagPayload<ExtArgs>[]
+    captionTags: Prisma.$CaptionTagPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1297,6 +1650,9 @@ export interface Prisma__PostClient<T, Null = never, ExtArgs extends runtime.Typ
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   comments<T extends Prisma.Post$commentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Post$commentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   likes<T extends Prisma.Post$likesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Post$likesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LikePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  hashtagPosts<T extends Prisma.Post$hashtagPostsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Post$hashtagPostsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HashtagPostPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  photoTags<T extends Prisma.Post$photoTagsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Post$photoTagsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PhotoTagPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  captionTags<T extends Prisma.Post$captionTagsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Post$captionTagsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CaptionTagPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1780,6 +2136,78 @@ export type Post$likesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
   take?: number
   skip?: number
   distinct?: Prisma.LikeScalarFieldEnum | Prisma.LikeScalarFieldEnum[]
+}
+
+/**
+ * Post.hashtagPosts
+ */
+export type Post$hashtagPostsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the HashtagPost
+   */
+  select?: Prisma.HashtagPostSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the HashtagPost
+   */
+  omit?: Prisma.HashtagPostOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HashtagPostInclude<ExtArgs> | null
+  where?: Prisma.HashtagPostWhereInput
+  orderBy?: Prisma.HashtagPostOrderByWithRelationInput | Prisma.HashtagPostOrderByWithRelationInput[]
+  cursor?: Prisma.HashtagPostWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.HashtagPostScalarFieldEnum | Prisma.HashtagPostScalarFieldEnum[]
+}
+
+/**
+ * Post.photoTags
+ */
+export type Post$photoTagsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PhotoTag
+   */
+  select?: Prisma.PhotoTagSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PhotoTag
+   */
+  omit?: Prisma.PhotoTagOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PhotoTagInclude<ExtArgs> | null
+  where?: Prisma.PhotoTagWhereInput
+  orderBy?: Prisma.PhotoTagOrderByWithRelationInput | Prisma.PhotoTagOrderByWithRelationInput[]
+  cursor?: Prisma.PhotoTagWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PhotoTagScalarFieldEnum | Prisma.PhotoTagScalarFieldEnum[]
+}
+
+/**
+ * Post.captionTags
+ */
+export type Post$captionTagsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CaptionTag
+   */
+  select?: Prisma.CaptionTagSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CaptionTag
+   */
+  omit?: Prisma.CaptionTagOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CaptionTagInclude<ExtArgs> | null
+  where?: Prisma.CaptionTagWhereInput
+  orderBy?: Prisma.CaptionTagOrderByWithRelationInput | Prisma.CaptionTagOrderByWithRelationInput[]
+  cursor?: Prisma.CaptionTagWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CaptionTagScalarFieldEnum | Prisma.CaptionTagScalarFieldEnum[]
 }
 
 /**

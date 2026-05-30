@@ -57,6 +57,23 @@ $ pnpm run test:e2e
 $ pnpm run test:cov
 ```
 
+## Prisma Setup and Usage
+
+After updating your Prisma schema, run these commands:
+
+```bash
+# Generate Prisma Client
+$ pnpm prisma generate
+
+# Create and apply database migrations
+$ pnpm prisma migrate dev --name <migration-name>
+
+# Open Prisma Studio to view/edit data
+$ pnpm prisma studio
+```
+
+**Note**: The Prisma Client is generated to `./src/generated/prisma` and is already configured in the project.
+
 ## Deployment
 
 When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.

@@ -59,3 +59,28 @@ export type Comment = Prisma.CommentModel
  * 
  */
 export type Like = Prisma.LikeModel
+/**
+ * Model Follower
+ * 
+ */
+export type Follower = Prisma.FollowerModel
+/**
+ * Model Hashtag
+ * 
+ */
+export type Hashtag = Prisma.HashtagModel
+/**
+ * Model HashtagPost
+ * 
+ */
+export type HashtagPost = Prisma.HashtagPostModel
+/**
+ * Model PhotoTag
+ * 
+ */
+export type PhotoTag = Prisma.PhotoTagModel
+/**
+ * Model CaptionTag
+ * 
+ */
+export type CaptionTag = Prisma.CaptionTagModel

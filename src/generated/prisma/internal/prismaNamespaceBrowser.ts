@@ -54,7 +54,12 @@ export const ModelName = {
   User: 'User',
   Post: 'Post',
   Comment: 'Comment',
-  Like: 'Like'
+  Like: 'Like',
+  Follower: 'Follower',
+  Hashtag: 'Hashtag',
+  HashtagPost: 'HashtagPost',
+  PhotoTag: 'PhotoTag',
+  CaptionTag: 'CaptionTag'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -76,7 +81,12 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 export const UserScalarFieldEnum = {
   id: 'id',
   username: 'username',
+  bio: 'bio',
+  avatar: 'avatar',
+  phone: 'phone',
+  email: 'email',
   password: 'password',
+  status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -119,6 +129,57 @@ export const LikeScalarFieldEnum = {
 } as const
 
 export type LikeScalarFieldEnum = (typeof LikeScalarFieldEnum)[keyof typeof LikeScalarFieldEnum]
+
+
+export const FollowerScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  leaderId: 'leaderId',
+  followerId: 'followerId'
+} as const
+
+export type FollowerScalarFieldEnum = (typeof FollowerScalarFieldEnum)[keyof typeof FollowerScalarFieldEnum]
+
+
+export const HashtagScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  title: 'title'
+} as const
+
+export type HashtagScalarFieldEnum = (typeof HashtagScalarFieldEnum)[keyof typeof HashtagScalarFieldEnum]
+
+
+export const HashtagPostScalarFieldEnum = {
+  id: 'id',
+  hashtagId: 'hashtagId',
+  postId: 'postId'
+} as const
+
+export type HashtagPostScalarFieldEnum = (typeof HashtagPostScalarFieldEnum)[keyof typeof HashtagPostScalarFieldEnum]
+
+
+export const PhotoTagScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  userId: 'userId',
+  postId: 'postId',
+  x: 'x',
+  y: 'y'
+} as const
+
+export type PhotoTagScalarFieldEnum = (typeof PhotoTagScalarFieldEnum)[keyof typeof PhotoTagScalarFieldEnum]
+
+
+export const CaptionTagScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  userId: 'userId',
+  postId: 'postId'
+} as const
+
+export type CaptionTagScalarFieldEnum = (typeof CaptionTagScalarFieldEnum)[keyof typeof CaptionTagScalarFieldEnum]
 
 
 export const SortOrder = {
