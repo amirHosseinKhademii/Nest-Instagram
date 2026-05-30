@@ -1,12 +1,14 @@
-import { IsOptional, IsString, IsNumber,IsLatitude, IsLongitude } from "class-validator";
+import { IsOptional, IsString, IsNumber, IsLatitude, IsLongitude, MaxLength } from "class-validator";
 
 export class UpdatePostDto {
     @IsOptional()
     @IsString()
+    @MaxLength(200)
     url?: string;
 
     @IsOptional()
     @IsString()
+    @MaxLength(240)
     caption?: string;
 
     @IsOptional()

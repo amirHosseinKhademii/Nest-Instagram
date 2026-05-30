@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, ParseIntPipe, Post, Put, UseGuards } from '@nestjs/common';
+import { Controller, Get, Post, Put, Delete, Param, Body, UseGuards, Request, ParseIntPipe, Query } from '@nestjs/common';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { PostsService } from './posts.service';
 import { UpdatePostDto } from './dtos/update-post.dto';
@@ -10,25 +10,49 @@ export class PostsController {
     constructor(private readonly postsService: PostsService) {}
 
     @Get("/")
-    getPosts() {
-        return this.postsService.getPosts();
+    getPosts(
+        @Query('skip', ParseIntPipe) skip: number = 0,
+        @Query('take', ParseIntPipe) take: number = 10,
+    ) {
+        return this.postsService.getPosts(skip, take);
+    }
+
+    @Get("/:id")
+    getPostById(@Param('id', ParseIntPipe) id: number) {
+        return this.postsService.getPostById(id);
+    }
+
+    @Get("/user/:userId")
+    getPostsByUser(
+        @Param('userId', ParseIntPipe) userId: number,
+        @Query('skip', ParseIntPipe) skip: number = 0,
+        @Query('take', ParseIntPipe) take: number = 10,
+    ) {
+        return this.postsService.getPostsByUser(userId, skip, take);
     }
 
     @Post("/")
-    createPost(@Body() body: CreatePostDto) {
-        return this.postsService.createPost(body);
-
+    createPost(
+        @Request() req,
+        @Body() body: CreatePostDto,
+    ) {
+        return this.postsService.createPost(req.user.id, body);
     }
 
-    @Put("/")
-    editPost(@Body() body: UpdatePostDto, @Param("id", ParseIntPipe) id: number) {
-        return this.postsService.updatePost(id, body);
-
+    @Put("/:id")
+    editPost(
+        @Request() req,
+        @Body() body: UpdatePostDto,
+        @Param('id', ParseIntPipe) id: number,
+    ) {
+        return this.postsService.updatePost(id, req.user.id, body);
     }
 
     @Delete("/:id")
-    deletePost(@Param("id", ParseIntPipe) id: number) {
-        return this.postsService.deletePost(id);
+    deletePost(
+        @Request() req,
+        @Param('id', ParseIntPipe) id: number,
+    ) {
+        return this.postsService.deletePost(id, req.user.id);
     }
-
 }
