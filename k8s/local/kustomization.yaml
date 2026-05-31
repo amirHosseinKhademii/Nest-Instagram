@@ -1,5 +1,5 @@
 resources:
-  - ../../base
+  - ../base
 
 # Patch the service to be NodePort for local development
 patches:
