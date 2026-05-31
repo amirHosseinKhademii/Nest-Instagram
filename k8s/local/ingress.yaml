@@ -1,0 +1,21 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: instagram
+  labels:
+    app: instagram
+  annotations:
+    # For nginx-ingress in local clusters like kind/minikube
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  rules:
+    - host: instagram.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: instagram
+                port:
+                  number: 80

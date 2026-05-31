@@ -1,0 +1,15 @@
+resources:
+  - ../../base
+
+# Patch the service to be NodePort for local development
+patches:
+  - target:
+      kind: Service
+      name: instagram
+    patch: |-
+      - op: replace
+        path: /spec/type
+        value: NodePort
+      - op: add
+        path: /spec/ports/0/nodePort
+        value: 30080

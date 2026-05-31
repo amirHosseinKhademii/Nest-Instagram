@@ -1,0 +1,109 @@
+# Backend API service for Instagram clone
+# Container image is built from the Dockerfile in the repository root
+# Connection strings and secrets come from Kubernetes Secrets
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: instagram-config
+  labels:
+    app: instagram
+data:
+  # Application configuration
+  NODE_ENV: "production"
+  PORT: "3000"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: instagram
+  labels:
+    app: instagram
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: instagram
+  template:
+    metadata:
+      labels:
+        app: instagram
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: instagram
+          image: docker.io/amirhosseinkhademi/instagram:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 3000
+          envFrom:
+            - secretRef:
+                name: instagram-secrets
+          env:
+            - name: NODE_ENV
+              valueFrom:
+                configMapRef:
+                  name: instagram-config
+                  key: NODE_ENV
+            - name: PORT
+              valueFrom:
+                configMapRef:
+                  name: instagram-config
+                  key: PORT
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: '1'
+              memory: 512Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: instagram
+  labels:
+    app: instagram
+spec:
+  type: ClusterIP
+  selector:
+    app: instagram
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+---
+# Example secrets file - in practice, this would be managed separately
+# and not committed to the repository
+apiVersion: v1
+kind: Secret
+metadata:
+  name: instagram-secrets
+  labels:
+    app: instagram
+type: Opaque
+stringData:
+  # These values should be set via kubectl create secret or similar
+  # and not stored in the repository
+  DATABASE_URL: "postgresql://user:password@host:5432/database"
+  JWT_SECRET: "your-super-secret-key-change-this-in-production"

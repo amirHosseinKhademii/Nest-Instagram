@@ -1,0 +1,170 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  CI — lint → format → test → build
+#
+#  Runs on every push to `main` and every PR. Does NOT push
+#  images or touch any cluster — that's the CD workflow
+#  (.github/workflows/cd.yml), which runs only after a green CI on `main`.
+#
+#  Best-practice notes for anyone editing this file:
+#    • Pinned runner (`ubuntu-24.04`, not `-latest`) for reproducibility.
+#    • Workflow-level `permissions: contents: read` — least privilege.
+#    • `concurrency.cancel-in-progress: true` cancels stale runs on the same
+#      ref to keep the queue moving on PR pushes.
+# ─────────────────────────────────────────────────────────────────────────────
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'test/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'tsconfig.json'
+      - '.github/workflows/ci.yml'
+      - '.github/workflows/cd.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'test/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'tsconfig.json'
+      - '.github/workflows/ci.yml'
+      - '.github/workflows/cd.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ─── Stage 1 ─ Format check ───────────────────────────────────────────────
+  format:
+    name: Format · prettier
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Node 24 + pnpm + install
+        uses: ./.github/actions/setup-pnpm-node
+
+      - name: pnpm run format:check
+        run: pnpm run format:check
+
+      - name: Job summary
+        if: always()
+        run: |
+          {
+            echo "## Format"
+            echo ""
+            echo "Workspace-wide \`prettier --check\` completed with status **${{ job.status }}**."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # ─── Stage 2 ─ Lint + typecheck + test ────────────────────────────────────
+  verify:
+    name: Verify · lint typecheck test
+    needs: format
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+
+      - name: Setup Node 24 + pnpm + install
+        uses: ./.github/actions/setup-pnpm-node
+
+      - name: Restore Turbo cache
+        uses: actions/cache@v5
+        with:
+          path: .turbo
+          key: turbo-${{ runner.os }}-instagram-${{ github.sha }}
+          restore-keys: |
+            turbo-${{ runner.os }}-instagram-
+
+      - name: Lint + typecheck + test (turbo)
+        run: pnpm exec turbo run lint typecheck test
+
+      - name: Job summary
+        if: always()
+        run: |
+          {
+            echo "## Verify · lint typecheck test"
+            echo ""
+            echo "lint + typecheck + test → **${{ job.status }}**"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # ─── Stage 3 ─ Build (no Docker) ─────────────────────────────────────────
+  build:
+    name: Build · nestjs app
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+
+      - name: Setup Node 24 + pnpm + install
+        uses: ./.github/actions/setup-pnpm-node
+
+      - name: Restore Turbo cache
+        uses: actions/cache@v5
+        with:
+          path: .turbo
+          key: turbo-${{ runner.os }}-instagram-${{ github.sha }}
+          restore-keys: |
+            turbo-${{ runner.os }}-instagram-
+
+      - name: Build (turbo)
+        run: pnpm exec turbo run build --filter=instagram
+
+      - name: Job summary
+        if: always()
+        run: |
+          {
+            echo "## Build · nestjs app"
+            echo ""
+            echo "turbo build → **${{ job.status }}**"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # ─── Rollup ─ Single required check for branch protection ─────────────────
+  ci-summary:
+    name: CI summary
+    needs: [format, verify, build]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 1
+    steps:
+      - name: Aggregate
+        run: |
+          set -euo pipefail
+          F='${{ needs.format.result }}'
+          V='${{ needs.verify.result }}'
+          B='${{ needs.build.result }}'
+          {
+            echo "# CI rollup"
+            echo ""
+            echo "| Stage | Result |"
+            echo "| --- | --- |"
+            echo "| Format            | $F |"
+            echo "| Verify            | $V |"
+            echo "| Build             | $B |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$F" != 'success' ] || [ "$V" != 'success' ] || [ "$B" != 'success' ]; then
+            echo "::error::At least one CI stage was not successful (format=$F verify=$V build=$B)"
+            exit 1
+          fi
+          echo "::notice::All CI stages passed."

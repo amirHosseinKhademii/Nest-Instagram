@@ -1,0 +1,6 @@
+resources:
+  - instagram.yaml
+
+# Common labels to add to all resources
+commonLabels:
+  app: instagram

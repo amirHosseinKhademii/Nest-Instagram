@@ -1,11 +1,11 @@
 export class UserResponseDto {
   id: number;
   username: string;
-  bio?: string;
-  avatar?: string;
-  phone?: string;
-  email?: string;
-  status?: string;
+  bio: string | null;
+  avatar: string | null;
+  phone: string | null;
+  email: string | null;
+  status: string | null;
   createdAt: Date;
   updatedAt: Date;
 

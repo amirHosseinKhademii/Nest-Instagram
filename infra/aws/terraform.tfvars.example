@@ -1,0 +1,11 @@
+project_name = "instagram"
+aws_region   = "us-east-1"
+
+tags = {
+  Environment = "dev"
+  ManagedBy   = "Terraform"
+}
+
+# RDS credentials (use strong passwords in production!)
+rds_username = "admin"
+rds_password = "change-me-to-a-strong-password"
