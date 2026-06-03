@@ -5,9 +5,12 @@ metadata:
   labels:
     app: instagram
   annotations:
-    # For nginx-ingress in local clusters like kind/minikube
+    # For nginx-ingress in local clusters like Docker Desktop Kubernetes/minikube/kind
     nginx.ingress.kubernetes.io/rewrite-target: /
+    # Optional: disable SSL redirect for local dev
+    nginx.ingress.kubernetes.io/ssl-redirect: "false"
 spec:
+  ingressClassName: nginx
   rules:
     - host: instagram.local
       http:

@@ -21,6 +21,7 @@ export class PostsService {
                     },
                 },
                 comments: {
+                    take: 5, // Only recent 5 comments
                     include: {
                         user: {
                             select: {
@@ -33,6 +34,7 @@ export class PostsService {
                     orderBy: { createdAt: 'desc' },
                 },
                 likes: {
+                    take: 5, // Only recent 5 likes
                     include: {
                         user: {
                             select: {
@@ -41,6 +43,13 @@ export class PostsService {
                                 avatar: true,
                             },
                         },
+                    },
+                    orderBy: { createdAt: 'desc' },
+                },
+                _count: {
+                    select: {
+                        comments: true,
+                        likes: true,
                     },
                 },
             },
@@ -71,6 +80,7 @@ export class PostsService {
                     },
                 },
                 comments: {
+                    take: 5, // Only recent 5 comments
                     include: {
                         user: {
                             select: {
@@ -83,6 +93,7 @@ export class PostsService {
                     orderBy: { createdAt: 'desc' },
                 },
                 likes: {
+                    take: 5, // Only recent 5 likes
                     include: {
                         user: {
                             select: {
@@ -91,6 +102,13 @@ export class PostsService {
                                 avatar: true,
                             },
                         },
+                    },
+                    orderBy: { createdAt: 'desc' },
+                },
+                _count: {
+                    select: {
+                        comments: true,
+                        likes: true,
                     },
                 },
             },
@@ -166,6 +184,7 @@ export class PostsService {
                     },
                 },
                 comments: {
+                    take: 5, // Only recent 5 comments
                     include: {
                         user: {
                             select: {
@@ -178,6 +197,7 @@ export class PostsService {
                     orderBy: { createdAt: 'desc' },
                 },
                 likes: {
+                    take: 5, // Only recent 5 likes
                     include: {
                         user: {
                             select: {
@@ -186,6 +206,13 @@ export class PostsService {
                                 avatar: true,
                             },
                         },
+                    },
+                    orderBy: { createdAt: 'desc' },
+                },
+                _count: {
+                    select: {
+                        comments: true,
+                        likes: true,
                     },
                 },
             },

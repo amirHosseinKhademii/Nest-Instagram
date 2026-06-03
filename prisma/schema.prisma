@@ -19,8 +19,8 @@ model User {
   bio       String?
   avatar    String?
   phone     String?   @db.VarChar(25)
-  email     String?   @db.VarChar(40)
-  password  String    @db.VarChar(50)
+  email     String?   @db.VarChar(254)
+  password  String    @db.VarChar(60)
   status    String?   @db.VarChar(15)
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
@@ -36,7 +36,7 @@ model User {
 
 model Post {
   id        Int       @id @default(autoincrement())
-  url       String    @db.VarChar(200)
+  url       String    @db.VarChar(500)
   caption   String?   @db.VarChar(240)
   lat       Float?
   lng       Float?
@@ -50,6 +50,8 @@ model Post {
   hashtagPosts HashtagPost[] // Hashtags associated with this post
   photoTags   PhotoTag[] // Photo tags on this post
   captionTags CaptionTag[] // Caption tags on this post
+  @@index([userId])
+  @@index([createdAt])
 }
 
 model Comment {
@@ -62,6 +64,8 @@ model Comment {
   postId    Int
   post      Post     @relation(fields: [postId], references: [id]) // Foreign Key to Post
   likes     Like[]   // Relationship: A comment can receive many likes
+  @@index([postId])
+  @@index([userId])
 }
 
 model Like {
@@ -75,6 +79,9 @@ model Like {
   comment   Comment? @relation(fields: [commentId], references: [id])
 
   @@unique([userId, postId, commentId]) // Ensures a user can only like a specific item once (Post or Comment)
+  @@index([userId])
+  @@index([postId])
+  @@index([commentId])
 }
 
 model Follower {
@@ -86,12 +93,14 @@ model Follower {
   follower  User     @relation("FollowerFollower", fields: [followerId], references: [id])
 
   @@unique([leaderId, followerId]) // Prevent duplicate follow relationships
+  @@index([leaderId])
+  @@index([followerId])
 }
 
 model Hashtag {
   id        Int      @id @default(autoincrement())
   createdAt DateTime @default(now())
-  title     String   @unique @db.VarChar(20)
+  title     String   @unique @db.VarChar(50)
   posts     HashtagPost[] // Posts that use this hashtag
 }
 
@@ -103,6 +112,8 @@ model HashtagPost {
   post      Post     @relation(fields: [postId], references: [id])
 
   @@unique([hashtagId, postId]) // Prevent duplicate hashtag-post relationships
+  @@index([hashtagId])
+  @@index([postId])
 }
 
 model PhotoTag {
@@ -117,6 +128,8 @@ model PhotoTag {
   y         Int
 
   @@unique([userId, postId]) // Prevent duplicate photo tags for same user-post
+  @@index([userId])
+  @@index([postId])
 }
 
 model CaptionTag {
@@ -128,4 +141,6 @@ model CaptionTag {
   post      Post     @relation(fields: [postId], references: [id]) // Foreign Key to Post
 
   @@unique([userId, postId]) // Prevent duplicate caption tags for same user-post
+  @@index([userId])
+  @@index([postId])
 }

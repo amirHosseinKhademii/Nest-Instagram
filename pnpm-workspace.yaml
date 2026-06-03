@@ -1,6 +1,10 @@
+packages:
+  - '.'
+
 allowBuilds:
   '@nestjs/core': false
   '@prisma/engines': false
+  '@scarf/scarf': set this to true or false
   better-sqlite3: set this to true or false
   prisma: false
   unrs-resolver: false

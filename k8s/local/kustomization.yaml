@@ -1,5 +1,8 @@
 resources:
-  - ../base
+  - ../base/namespace.yaml
+  - ../base/deployment.yaml
+  - ./ingress.yaml
+  - ../base/service.yaml
 
 # Patch the service to be NodePort for local development
 patches:
